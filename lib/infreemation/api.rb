@@ -13,14 +13,14 @@ module Infreemation
       # Infreemation API is expecting raw POST data and the Ruby net/http core
       # library understandably does not support this.
       def get(path, params)
-        Infreemation.log :debug, "GET #{path} with #{params.inspect}"
+        Infreemation.log :debug, "GET #{path} with #{params.to_json}"
         resource[path].post(with_auth(params), &parser)
       rescue RestClient::Exception => e
         raise RequestError, e.message
       end
 
       def post(path, body)
-        Infreemation.log :debug, "POST #{path} with #{body.inspect}"
+        Infreemation.log :debug, "POST #{path} with #{body.to_json}"
         resource[path].post(with_auth(body), &parser)
       rescue RestClient::Exception => e
         raise RequestError, e.message
