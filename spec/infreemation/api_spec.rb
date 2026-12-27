@@ -144,6 +144,17 @@ RSpec.describe API do
     it 'must parse response' do
       expect(request).to eq(foo: 'bar')
     end
+
+    context 'with a Date parameter' do
+      let(:params) { { rt: 'published', startdate: Date.new(2018, 6, 1) } }
+
+      it 'logs the date as it is sent to the API' do
+        allow(Infreemation).to receive(:log)
+        request
+        expect(Infreemation).to have_received(:log).
+          with(:debug, /{"rt":"published","startdate":"2018-06-01"}/)
+      end
+    end
   end
 
   describe '.post' do
@@ -160,6 +171,13 @@ RSpec.describe API do
 
     it 'must parse response' do
       expect(request).to eq(baz: 'qux')
+    end
+
+    it 'logs the body as JSON' do
+      allow(Infreemation).to receive(:log)
+      request
+      expect(Infreemation).to have_received(:log).
+        with(:debug, 'POST /foi with {"requester":"Kirk"}')
     end
   end
 end
